@@ -326,24 +326,235 @@ li.detalle {
   display: none;
 }
 
-/* En el celular los niveles se apilan y no se dibujan líneas */
+.leyenda-texto::after {
+  content: ':';
+}
+
+.niveles-tabs,
+.solo-celular {
+  display: none;
+}
+
+/* En el celular se ve un nivel por vez, deslizando de costado, sin líneas */
 @media (max-width: 768px) {
+  .solo-pc {
+    display: none;
+  }
+
+  p.solo-celular {
+    display: block;
+  }
+
+  span.solo-celular {
+    display: inline;
+  }
+
   .estado-intro {
     border-radius: 0;
+    padding: 1.25rem 1rem;
+  }
+
+  .estado-intro h2 {
+    font-size: 1.35rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .progreso {
+    margin-bottom: 0.75rem;
+  }
+
+  .progreso-numero {
+    font-size: 2rem;
+  }
+
+  #progreso-detalle {
+    font-size: 0.85rem;
+  }
+
+  .estado-intro .volver {
+    width: auto;
+    padding: 0.45rem 1rem;
+    font-size: 0.85rem;
+  }
+
+  .estado .section {
+    padding: 1rem 0.6rem;
+  }
+
+  /* Leyenda en cuatro columnas */
+  .leyenda {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.4rem;
+  }
+
+  .leyenda-item {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: center;
+    column-gap: 0.3rem;
+    border-radius: 10px;
+    padding: 0.3rem 0;
+  }
+
+  .leyenda-numero {
+    font-size: 1rem;
+  }
+
+  .leyenda-texto {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    text-align: center;
+    font-size: 0.68rem;
+    color: var(--text-light);
+  }
+
+  .leyenda-texto::after {
+    content: none;
+  }
+
+  .ayuda {
+    font-size: 0.8rem;
+    margin-bottom: 0.75rem;
+  }
+
+  /* Botones de nivel */
+  .niveles-tabs {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 0.25rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .nivel-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    font: inherit;
+    font-weight: 700;
+    color: var(--text-light);
+    background: transparent;
+    border: 2px solid var(--border-color);
+    border-radius: 10px;
+    cursor: pointer;
+  }
+
+  .nivel-tab[aria-current="true"] {
+    color: var(--primary-dark);
+    background: var(--accent-light);
+    border-color: var(--accent-light);
+  }
+
+  .puntos {
+    display: flex;
+    gap: 3px;
+    height: 7px;
+  }
+
+  .niveles-tabs:not(.con-seleccion) .tiene-disponible .puntos::before,
+  .tiene-necesaria .puntos::before,
+  .tiene-desbloqueada .puntos::after {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+  }
+
+  .niveles-tabs:not(.con-seleccion) .tiene-disponible .puntos::before {
+    background: var(--color-disponible);
+  }
+
+  .tiene-necesaria .puntos::before {
+    background: var(--color-necesaria);
+  }
+
+  .tiene-desbloqueada .puntos::after {
+    background: var(--color-desbloqueada);
+  }
+
+  .mapa-scroll {
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+    padding: 6px;
+    scroll-padding-inline: 6px;
   }
 
   .mapa {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
+    grid-auto-columns: 88%;
+    gap: 0.75rem;
+  }
+
+  .nivel {
+    scroll-snap-align: start;
+  }
+
+  .nivel-titulo {
+    text-align: left;
+    margin-bottom: 0.5rem;
   }
 
   .nivel-materias {
+    gap: 0.55rem;
+  }
+
+  /* Cada materia es una fila: nombre a la izquierda, estado a la derecha */
+  .materia {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    align-content: center;
+    column-gap: 0.5rem;
+    min-height: 52px;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .materia-nombre {
+    grid-column: 1;
+    font-size: 0.9rem;
+  }
+
+  .materia-estado {
+    grid-column: 2;
+    grid-row: 1;
+    white-space: nowrap;
+  }
+
+  .materia-relacion {
+    grid-column: 1;
   }
 
   .lineas {
     display: none;
+  }
+
+  .panel {
+    max-height: 50vh;
+  }
+
+  .panel-columnas {
+    gap: 0.5rem;
+  }
+
+  .panel li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    margin-bottom: 0.55rem;
+  }
+
+  /* Nombre en un renglón y el detalle debajo */
+  .enlace-materia {
+    flex: 1 0 calc(100% - 1.3rem);
+  }
+
+  .panel li > .detalle {
+    margin: 0 0.35rem 0 0;
+  }
+
+  .panel li > .marca + .enlace-materia + .detalle {
+    margin-left: 1.3rem;
   }
 }

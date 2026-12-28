@@ -63,7 +63,11 @@
   const leyenda = document.getElementById('leyenda');
   Object.entries(ESTADOS).forEach(([clave, info]) => {
     const item = el('li', `leyenda-item estado-${clave}`);
-    item.textContent = `${info.icono} ${info.texto}: ${contar(clave)}`;
+    item.append(
+      el('span', 'leyenda-icono', info.icono), ' ',
+      el('span', 'leyenda-texto', info.texto), ' ',
+      el('span', 'leyenda-numero', contar(clave))
+    );
     leyenda.appendChild(item);
   });
 
@@ -100,6 +104,49 @@
     mapa.appendChild(columna);
   });
 
+  // ===== CELULAR: un nivel por pantalla =====
+  const celular = window.matchMedia('(max-width: 768px)');
+  const mapaScroll = document.getElementById('mapa-scroll');
+  const nivelesDom = [...mapa.querySelectorAll('.nivel')];
+
+  const tabs = columnas.map((materias, i) => {
+    const tab = el('button', 'nivel-tab', i + 1);
+    tab.type = 'button';
+    tab.setAttribute('aria-label', `Nivel ${i + 1}`);
+    tab.classList.toggle('tiene-disponible', materias.some(m => m.estado === 'disponible'));
+    tab.appendChild(el('span', 'puntos'));
+    tab.addEventListener('click', () => irAlNivel(i, 'smooth'));
+    document.getElementById('niveles-tabs').appendChild(tab);
+    return tab;
+  });
+
+  function irAlNivel(i, behavior) {
+    mapaScroll.scrollTo({ left: nivelesDom[i].offsetLeft, behavior });
+  }
+
+  function marcarNivelVisible() {
+    const paso = nivelesDom[1].offsetLeft - nivelesDom[0].offsetLeft;
+    const alFinal = mapaScroll.scrollLeft >= mapaScroll.scrollWidth - mapaScroll.clientWidth - 4;
+    const visible = alFinal ? tabs.length - 1 : Math.round(mapaScroll.scrollLeft / paso);
+    tabs.forEach((tab, i) => tab.setAttribute('aria-current', String(i === visible)));
+  }
+
+  // Arranca en el nivel con más materias disponibles
+  function nivelInicial() {
+    const disponibles = columnas.map(c => c.filter(m => m.estado === 'disponible').length);
+    return disponibles.indexOf(Math.max(...disponibles));
+  }
+
+  function prepararCelular() {
+    if (!celular.matches) return;
+    irAlNivel(nivelInicial(), 'instant');
+    marcarNivelVisible();
+  }
+
+  mapaScroll.addEventListener('scroll', () => { if (celular.matches) marcarNivelVisible(); }, { passive: true });
+  celular.addEventListener('change', prepararCelular);
+  prepararCelular();
+
   // ===== SELECCIÓN =====
   const panel = document.getElementById('panel');
   const panelTitulo = document.getElementById('panel-titulo');
@@ -115,11 +162,12 @@
     boton.type = 'button';
     boton.addEventListener('click', () => {
       seleccionar(id);
-      tarjetas.get(id).scrollIntoView({ block: 'center', inline: 'center', behavior: 'smooth' });
+      mostrar(id);
     });
     if (cumplida !== undefined) item.appendChild(el('span', 'marca', cumplida ? '✔' : '✖'));
     item.appendChild(boton);
     item.appendChild(el('span', 'detalle', detalle));
+    item.appendChild(el('span', 'detalle solo-celular', `· nivel ${nivel(id) + 1}`));
     return item;
   }
 
@@ -163,6 +211,14 @@
         esNecesaria ? '← la necesita' : esDesbloqueada ? 'desbloquea →' : '';
     });
 
+    // En el celular, los puntos de cada nivel avisan dónde están las materias relacionadas
+    tabs.forEach((tab, i) => {
+      const tiene = lista => m !== null && lista.some(c => nivel(c.id) === i);
+      tab.classList.toggle('tiene-necesaria', m !== null && tiene(m.necesita));
+      tab.classList.toggle('tiene-desbloqueada', m !== null && tiene(m.desbloquea));
+    });
+    document.getElementById('niveles-tabs').classList.toggle('con-seleccion', m !== null);
+
     panel.hidden = m === null;
     if (m) {
       llenarPanel(m);
@@ -171,6 +227,19 @@
     document.body.style.paddingBottom = m ? `${panel.offsetHeight}px` : '';
     dibujarLineas();
     if (m) destapar(tarjetas.get(id));
+  }
+
+  // Lleva a la vista una materia elegida desde el panel
+  function mostrar(id) {
+    const tarjeta = tarjetas.get(id);
+    if (!celular.matches) {
+      tarjeta.scrollIntoView({ block: 'center', inline: 'center', behavior: 'smooth' });
+      return;
+    }
+    irAlNivel(nivel(id), 'smooth');
+    const rect = tarjeta.getBoundingClientRect();
+    const centroLibre = panel.getBoundingClientRect().top / 2;
+    window.scrollBy({ top: rect.top + rect.height / 2 - centroLibre, behavior: 'smooth' });
   }
 
   // Si el panel de abajo tapa la materia que se tocó, corre la página

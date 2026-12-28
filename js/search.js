@@ -45,7 +45,7 @@ hamburger.addEventListener('click', () => {
   navbarMenu.classList.toggle('active');
 });
 
-document.querySelectorAll('.navbar-links a').forEach(link => {
+document.querySelectorAll('.navbar-links a, .navbar-brand a').forEach(link => {
   link.addEventListener('click', () => {
     hamburger.classList.remove('active');
     navbarMenu.classList.remove('active');

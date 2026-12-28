@@ -31,7 +31,7 @@
   <header class="header">
     <nav class="navbar">
       <div class="navbar-brand">
-        <h1>✦ Nicolás Racca</h1>
+        <h1><a href="index.html">✦ Nicolás Racca</a></h1>
       </div>
 
       <div class="navbar-actions">
@@ -68,19 +68,23 @@
         <p id="progreso-detalle"></p>
       </div>
 
-      <a href="index.html" class="btn btn-secondary">← Volver al portafolio</a>
+      <a href="index.html" class="btn btn-secondary volver">← Volver al portafolio</a>
     </section>
 
     <section class="section">
       <ul class="leyenda" id="leyenda"></ul>
-      <p class="ayuda">Tocá una materia para ver qué necesita y qué desbloquea. Los niveles siguen el orden de las
+      <p class="ayuda solo-pc">Tocá una materia para ver qué necesita y qué desbloquea. Los niveles siguen el orden de las
         correlativas, no el año de cursado. Línea continua: se pide aprobada; punteada: alcanza con regular.</p>
+      <p class="ayuda solo-celular">Deslizá para cambiar de nivel y tocá una materia para ver sus correlativas. El punto
+        azul marca niveles con materias disponibles.</p>
 
       <noscript>
         <p class="ayuda">Para ver el mapa de materias hay que habilitar JavaScript.</p>
       </noscript>
 
-      <div class="mapa-scroll">
+      <nav class="niveles-tabs" id="niveles-tabs" aria-label="Niveles"></nav>
+
+      <div class="mapa-scroll" id="mapa-scroll">
         <div class="mapa" id="mapa">
           <svg class="lineas" id="lineas" aria-hidden="true"></svg>
         </div>
