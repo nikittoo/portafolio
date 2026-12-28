@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('theme') === 'light') {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (e) { }
+    })();
+  </script>
+
+  <title>Estado Ing. Informática · Nicolás Racca</title>
+  <meta name="description"
+    content="Mi avance en Ingeniería Informática: materias aprobadas, regulares y correlativas del Plan 2022.">
+
+  <link rel="icon" type="image/svg+xml" href="ph/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="ph/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="ph/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/estado.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <header class="header">
+    <nav class="navbar">
+      <div class="navbar-brand">
+        <h1>✦ Nicolás Racca</h1>
+      </div>
+
+      <div class="navbar-actions">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Cambiar a modo claro" type="button">🌙</button>
+
+        <button class="hamburger" id="hamburger-menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+      <ul class="navbar-links" id="navbar-menu">
+        <li><a href="index.html#inicio">Inicio</a></li>
+        <li><a href="index.html#sobre-mi">Sobre Mí</a></li>
+        <li><a href="index.html#experiencia">Experiencia</a></li>
+        <li><a href="index.html#proyectos">Proyectos</a></li>
+        <li><a href="index.html#certificaciones">Certificaciones</a></li>
+        <li><a href="index.html#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="estado">
+    <section class="estado-intro">
+      <h2>Estado Ing. Informática</h2>
+
+      <div class="progreso">
+        <p class="progreso-numero" id="progreso-porcentaje"></p>
+        <div class="progreso-barra" aria-hidden="true">
+          <div id="barra-aprobadas"></div>
+          <div id="barra-regulares"></div>
+        </div>
+        <p id="progreso-detalle"></p>
+      </div>
+
+      <a href="index.html" class="btn btn-secondary">← Volver al portafolio</a>
+    </section>
+
+    <section class="section">
+      <ul class="leyenda" id="leyenda"></ul>
+      <p class="ayuda">Tocá una materia para ver qué necesita y qué desbloquea. Los niveles siguen el orden de las
+        correlativas, no el año de cursado. Línea continua: se pide aprobada; punteada: alcanza con regular.</p>
+
+      <noscript>
+        <p class="ayuda">Para ver el mapa de materias hay que habilitar JavaScript.</p>
+      </noscript>
+
+      <div class="mapa-scroll">
+        <div class="mapa" id="mapa">
+          <svg class="lineas" id="lineas" aria-hidden="true"></svg>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside class="panel" id="panel" aria-live="polite" hidden>
+    <div class="panel-cabecera">
+      <div>
+        <h3 id="panel-titulo"></h3>
+        <p id="panel-estado" class="panel-estado"></p>
+      </div>
+      <button type="button" class="panel-cerrar" id="panel-cerrar" aria-label="Cerrar detalle">✕</button>
+    </div>
+
+    <div class="panel-columnas">
+      <div>
+        <h4 class="titulo-necesita">Para cursarla necesitás</h4>
+        <ul id="panel-necesita"></ul>
+      </div>
+      <div>
+        <h4 class="titulo-desbloquea">Es correlativa de</h4>
+        <ul id="panel-desbloquea"></ul>
+      </div>
+    </div>
+
+    <p class="panel-rendir" id="panel-rendir"></p>
+  </aside>
+
+  <footer class="footer">
+    <p>&copy; 2026 Nicolás Racca. Todos los derechos reservados.</p>
+    <p>Hecho con HTML, CSS y JavaScript</p>
+  </footer>
+
+  <script src="js/search.js"></script>
+  <script src="js/materias.js"></script>
+  <script src="js/estado.js"></script>
+</body>
+
+</html>
