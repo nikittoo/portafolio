@@ -52,6 +52,54 @@ document.querySelectorAll('.navbar-links a, .navbar-brand a').forEach(link => {
   });
 });
 
+// Secciones plegadas con botón "Ver más" (sin JavaScript se ve todo)
+document.querySelectorAll('.ver-mas').forEach(boton => {
+  const contenedor = document.getElementById(boton.getAttribute('aria-controls'));
+  const items = [...contenedor.children];
+  let plegada = true;
+
+  // Cuántas quedan a la vista: una, o toda la primera fila si el botón lo pide
+  function cantidadVisible() {
+    if (boton.dataset.mostrar !== 'fila') return 1;
+    return getComputedStyle(contenedor).gridTemplateColumns.split(' ').length;
+  }
+
+  // La tanda siguiente queda asomada y difuminada; el resto, oculto
+  function actualizar() {
+    contenedor.classList.toggle('plegada', plegada);
+    const visibles = plegada ? cantidadVisible() : items.length;
+    items.forEach((item, i) => {
+      item.classList.toggle('asomada', i >= visibles && i < visibles * 2);
+      item.classList.toggle('oculta', i >= visibles * 2);
+    });
+    boton.setAttribute('aria-expanded', String(!plegada));
+    boton.textContent = plegada ? 'Ver más ▾' : 'Ver menos ▴';
+  }
+
+  function abrir() {
+    plegada = false;
+    actualizar();
+  }
+
+  actualizar();
+  boton.hidden = false;
+  window.addEventListener('resize', actualizar);
+
+  boton.addEventListener('click', () => {
+    plegada = !plegada;
+    actualizar();
+    // Al plegar, evita quedar perdido más abajo en la página
+    if (plegada) boton.scrollIntoView({ block: 'center' });
+  });
+
+  // Tocar (o llegar con el teclado a) una tarjeta difuminada también abre la sección
+  ['click', 'focusin'].forEach(evento => {
+    contenedor.addEventListener(evento, e => {
+      if (e.target.closest('.asomada')) abrir();
+    });
+  });
+});
+
 let lastScrollTop = 0;
 const header = document.querySelector('.header');
 

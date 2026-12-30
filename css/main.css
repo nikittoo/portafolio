@@ -397,6 +397,79 @@ main {
 
 
 
+/* ===== SECCIONES PLEGADAS (botón "Ver más") ===== */
+.plegada > .oculta {
+  display: none;
+}
+
+.plegada > .asomada {
+  max-height: 7rem;
+  overflow: hidden;
+  cursor: pointer;
+  mask-image: linear-gradient(180deg, #000 35%, transparent);
+}
+
+.plegada > .asomada:hover {
+  transform: none;
+}
+
+/* Las tarjetas de proyecto necesitan un poco más para que se lea el título */
+.projects-grid.plegada > .asomada {
+  max-height: 11rem;
+}
+
+.cards-grid.plegada {
+  grid-template-columns: minmax(0, 700px);
+  justify-content: center;
+}
+
+.timeline.plegada {
+  padding-bottom: 0;
+}
+
+/* La línea termina antes del botón */
+.timeline.plegada::before {
+  height: calc(100% - 4rem);
+}
+
+.timeline.plegada > .asomada {
+  margin-bottom: 0;
+}
+
+.ver-mas {
+  display: block;
+  position: relative;
+  z-index: 2;
+  margin: 2rem auto 0;
+  padding: 0.7rem 2rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--heading-color);
+  background: rgba(255, 224, 130, 0.15);
+  border: 2px solid rgba(255, 224, 130, 0.6);
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.ver-mas[hidden] {
+  display: none;
+}
+
+.ver-mas:hover {
+  background: rgba(255, 224, 130, 0.3);
+  border-color: var(--accent-light);
+}
+
+.timeline + .ver-mas {
+  margin-top: 0;
+}
+
+.plegada + .ver-mas {
+  margin-top: -1.25rem;
+}
+
 /* ===== PROJECTS GRID ===== */
 .projects-grid {
   display: grid;
@@ -443,6 +516,20 @@ main {
 
 .project-card:hover .project-icon {
   transform: scale(1.2) rotate(5deg);
+}
+
+.project-shot {
+  display: block;
+  width: 100%;
+  margin-bottom: 1.25rem;
+}
+
+.project-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
 }
 
 .project-tag {
@@ -1006,6 +1093,10 @@ main {
 
   .project-card h3 {
     font-size: 1.1rem;
+  }
+
+  .projects-grid.plegada > .asomada {
+    max-height: 9rem;
   }
 
   .certification-card {

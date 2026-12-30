@@ -92,7 +92,7 @@
     <section id="sobre-mi" class="section">
       <h2 class="section-title">Sobre Mí</h2>
 
-      <div class="cards-grid">
+      <div class="cards-grid" id="sobre-mi-tarjetas">
         <div class="card">
           <h3>📖 Descripción</h3>
           <p>Soy una persona dedicada al crecimiento profesional y personal. Tengo formación en ingeniería electrónica y
@@ -124,13 +124,16 @@
             profesionalmente sin perder la pasión por lo que hago.</p>
         </div>
       </div>
+
+      <button type="button" class="ver-mas" aria-controls="sobre-mi-tarjetas" aria-expanded="true" hidden>Ver menos
+        ▴</button>
     </section>
 
     <!-- SECCIÓN EXPERIENCIA -->
     <section id="experiencia" class="section">
       <h2 class="section-title">Mi Experiencia</h2>
 
-      <div class="timeline">
+      <div class="timeline" id="timeline">
         <div class="timeline-item">
           <div class="timeline-marker"></div>
           <div class="timeline-content">
@@ -179,13 +182,59 @@
           </div>
         </div>
       </div>
+
+      <button type="button" class="ver-mas" aria-controls="timeline" aria-expanded="true" hidden>Ver menos ▴</button>
     </section>
 
     <!-- SECCIÓN PROYECTOS -->
     <section id="proyectos" class="section">
       <h2 class="section-title">Mis Proyectos</h2>
 
-      <div class="projects-grid">
+      <div class="projects-grid" id="proyectos-tarjetas">
+        <div class="project-card">
+          <div class="project-tag">Machine Learning</div>
+          <h3>Predicción de Churn de Clientes</h3>
+          <p>Pipeline end-to-end de Machine Learning sobre 7.043 clientes de telefonía: análisis exploratorio, feature
+            engineering y un Random Forest optimizado con GridSearchCV que alcanza un ROC-AUC de 0,842 para
+            anticipar qué clientes van a darse de baja.</p>
+          <div class="project-tech">
+            <span class="tech-badge">Python</span>
+            <span class="tech-badge">scikit-learn</span>
+            <span class="tech-badge">Random Forest</span>
+          </div>
+          <p><a href="proyectos/Churn_Prediction_ML.pdf" download>Descargar informe (PDF)</a></p>
+        </div>
+
+        <div class="project-card">
+          <div class="project-tag">Python + ETL</div>
+          <h3>Pipeline de ingesta y limpieza de datos</h3>
+          <p>Pipeline ETL modular que lee el dataset Telco Customer Churn, lo limpia (duplicados, tipos y nulos) y lo
+            exporta a Parquet listo para Machine Learning. Optimicé los tipos de datos y reduje un 80% el uso de
+            memoria.</p>
+          <div class="project-tech">
+            <span class="tech-badge">Python</span>
+            <span class="tech-badge">Pandas</span>
+            <span class="tech-badge">Parquet</span>
+          </div>
+          <p><a href="https://github.com/nikittoo/pipeline-ingesta-limpieza" target="_blank"
+              rel="noopener noreferrer">Repositorio GitHub</a></p>
+        </div>
+
+        <div class="project-card">
+          <div class="project-tag">Python + DuckDB</div>
+          <h3>Análisis de temperaturas del SMN</h3>
+          <p>Analicé un año de temperaturas del Servicio Meteorológico Nacional con SQL, consultando el archivo
+            directamente con DuckDB: limpieza de datos, promedios mensuales, extremos por estación y funciones de
+            ventana.</p>
+          <div class="project-tech">
+            <span class="tech-badge">Python</span>
+            <span class="tech-badge">DuckDB</span>
+            <span class="tech-badge">SQL</span>
+          </div>
+          <p><a href="https://github.com/nikittoo/analisis-clima-duckdb" target="_blank"
+              rel="noopener noreferrer">Repositorio GitHub</a></p>
+        </div>
+
         <div class="project-card">
           <div class="project-tag">Python + SQL Server</div>
           <h3>Task Manager</h3>
@@ -238,50 +287,10 @@
         </div>
 
         <div class="project-card">
-          <div class="project-tag">Python + DuckDB</div>
-          <h3>Análisis de temperaturas del SMN</h3>
-          <p>Analicé un año de temperaturas del Servicio Meteorológico Nacional con SQL, consultando el archivo
-            directamente con DuckDB: limpieza de datos, promedios mensuales, extremos por estación y funciones de
-            ventana.</p>
-          <div class="project-tech">
-            <span class="tech-badge">Python</span>
-            <span class="tech-badge">DuckDB</span>
-            <span class="tech-badge">SQL</span>
-          </div>
-          <p><a href="https://github.com/nikittoo/analisis-clima-duckdb" target="_blank"
-              rel="noopener noreferrer">Repositorio GitHub</a></p>
-        </div>
-
-        <div class="project-card">
-          <div class="project-tag">Machine Learning</div>
-          <h3>Predicción de Churn de Clientes</h3>
-          <p>Pipeline end-to-end de Machine Learning sobre 7.043 clientes de telefonía: análisis exploratorio, feature
-            engineering y un Random Forest optimizado con GridSearchCV que alcanza un ROC-AUC de 0,842 para
-            anticipar qué clientes van a darse de baja.</p>
-          <div class="project-tech">
-            <span class="tech-badge">Python</span>
-            <span class="tech-badge">scikit-learn</span>
-            <span class="tech-badge">Random Forest</span>
-          </div>
-          <p><a href="proyectos/Churn_Prediction_ML.pdf" download>Descargar informe (PDF)</a></p>
-        </div>
-
-        <div class="project-card">
-          <div class="project-tag">Python + ETL</div>
-          <h3>Pipeline de ingesta y limpieza de datos</h3>
-          <p>Pipeline ETL modular que lee el dataset Telco Customer Churn, lo limpia (duplicados, tipos y nulos) y lo
-            exporta a Parquet listo para Machine Learning. Optimicé los tipos de datos y reduje un 80% el uso de
-            memoria.</p>
-          <div class="project-tech">
-            <span class="tech-badge">Python</span>
-            <span class="tech-badge">Pandas</span>
-            <span class="tech-badge">Parquet</span>
-          </div>
-          <p><a href="https://github.com/nikittoo/pipeline-ingesta-limpieza" target="_blank"
-              rel="noopener noreferrer">Repositorio GitHub</a></p>
-        </div>
-
-        <div class="project-card">
+          <a href="ph/proyecto-olist.jpg" target="_blank" rel="noopener" class="project-shot">
+            <img src="ph/proyecto-olist.jpg" alt="Captura del dashboard de ventas de Olist en Power BI" width="1313"
+              height="744" loading="lazy">
+          </a>
           <div class="project-tag">Power BI</div>
           <h3>Dashboard E-Commerce Olist</h3>
           <p>Dashboard estratégico sobre las ventas de Olist (Brasil, 2016-2018) con medidas DAX para KPIs de ventas,
@@ -294,6 +303,9 @@
           <p><a href="proyectos/Dashboard_Olist_PowerBI.pdf" download>Descargar informe (PDF)</a></p>
         </div>
       </div>
+
+      <button type="button" class="ver-mas" aria-controls="proyectos-tarjetas" aria-expanded="true" data-mostrar="fila"
+        hidden>Ver menos ▴</button>
     </section>
 
     <!-- SECCIÓN CONOCIMIENTOS -->
