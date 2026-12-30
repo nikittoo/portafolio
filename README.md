@@ -1,25 +1,20 @@
-# Nicolás Racca · Presentation Page
+# Nicolás Racca · Portafolio
 
-Sitio web personal de presentación de Nicolás Racca — Full Stack Developer y estudiante de Ingeniería Informática. Incluye secciones de presentación, experiencia, proyectos, conocimientos, certificaciones y contacto.
+Mi portafolio personal como Full Stack Developer y estudiante de Ingeniería Informática.
 
-## Estructura del proyecto
+**Verlo online:** [nikittoo.github.io/portafolio](https://nikittoo.github.io/portafolio/) · [English version](https://nikittoo.github.io/portafolio/?lang=en)
 
-```
-├── index.html      # Página principal
-├── css/main.css    # Estilos
-├── js/search.js     # Lógica del menú/interacciones
-└── ph/              # Imágenes de certificaciones
-```
+Hecho con HTML, CSS y JavaScript, sin frameworks. Tiene modo oscuro y claro, versión en español e inglés y un mapa de correlativas con el avance de mi carrera.
 
 ## Uso local
 
-Al ser un sitio estático, alcanza con abrir `index.html` en el navegador, o servirlo localmente:
+Abrí `index.html` en el navegador, o levantá un servidor:
 
 ```bash
 npx serve .
 ```
 
-## Contacto
+## Cómo actualizarlo
 
-- LinkedIn: [nicolas-racca-45ba022a3](https://ar.linkedin.com/in/nicolas-racca-45ba022a3)
-- GitHub: [nikittoo](https://github.com/nikittoo)
+- **Materias aprobadas o regulares:** las listas `APROBADAS` y `REGULARES` en `js/materias.js`.
+- **Textos:** el español está en el HTML y su traducción al lado, en el atributo `data-en`.
