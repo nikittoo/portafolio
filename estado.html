@@ -14,7 +14,7 @@
     })();
   </script>
 
-  <title>Estado Ing. Informática · Nicolás Racca</title>
+  <title data-en="Degree Progress · Nicolás Racca">Estado Ing. Informática · Nicolás Racca</title>
   <meta name="description"
     content="Mi avance en Ingeniería Informática: materias aprobadas, regulares y correlativas del Plan 2022.">
 
@@ -34,30 +34,34 @@
         <h1><a href="index.html">✦ Nicolás Racca</a></h1>
       </div>
 
-      <div class="navbar-actions">
-        <button class="theme-toggle" id="theme-toggle" aria-label="Cambiar a modo claro" type="button">🌙</button>
+      <button class="hamburger" id="hamburger-menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
 
-        <button class="hamburger" id="hamburger-menu">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
+      <div class="navbar-menu">
+        <ul class="navbar-links" id="navbar-menu">
+          <li><a href="index.html#inicio" data-en="Home">Inicio</a></li>
+          <li><a href="index.html#sobre-mi" data-en="About Me">Sobre Mí</a></li>
+          <li><a href="index.html#experiencia" data-en="Experience">Experiencia</a></li>
+          <li><a href="index.html#proyectos" data-en="Projects">Proyectos</a></li>
+          <li><a href="index.html#certificaciones" data-en="Certifications">Certificaciones</a></li>
+          <li><a href="index.html#contacto" data-en="Contact">Contacto</a></li>
+        </ul>
       </div>
 
-      <ul class="navbar-links" id="navbar-menu">
-        <li><a href="index.html#inicio">Inicio</a></li>
-        <li><a href="index.html#sobre-mi">Sobre Mí</a></li>
-        <li><a href="index.html#experiencia">Experiencia</a></li>
-        <li><a href="index.html#proyectos">Proyectos</a></li>
-        <li><a href="index.html#certificaciones">Certificaciones</a></li>
-        <li><a href="index.html#contacto">Contacto</a></li>
-      </ul>
+      <div class="navbar-actions">
+        <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Switch to English">EN</button>
+
+        <button class="theme-toggle" id="theme-toggle" aria-label="Cambiar a modo claro" type="button">🌙</button>
+      </div>
     </nav>
   </header>
 
   <main class="estado">
     <section class="estado-intro">
-      <h2>Estado Ing. Informática</h2>
+      <h2 data-en="Computer Engineering progress">Estado Ing. Informática</h2>
 
       <div class="progreso">
         <p class="progreso-numero" id="progreso-porcentaje"></p>
@@ -68,21 +72,21 @@
         <p id="progreso-detalle"></p>
       </div>
 
-      <a href="index.html" class="btn btn-secondary volver">← Volver al portafolio</a>
+      <a href="index.html" class="btn btn-secondary volver" data-en="← Back to portfolio">← Volver al portafolio</a>
     </section>
 
     <section class="section">
       <ul class="leyenda" id="leyenda"></ul>
-      <p class="ayuda solo-pc">Tocá una materia para ver qué necesita y qué desbloquea. Los niveles siguen el orden de las
+      <p class="ayuda solo-pc" data-en="Select a course to see what it requires and what it unlocks. Levels follow the prerequisite order, not the year of study. Solid line: must be passed; dashed line: completed coursework is enough.">Tocá una materia para ver qué necesita y qué desbloquea. Los niveles siguen el orden de las
         correlativas, no el año de cursado. Línea continua: se pide aprobada; punteada: alcanza con regular.</p>
-      <p class="ayuda solo-celular">Deslizá para cambiar de nivel y tocá una materia para ver sus correlativas. El punto
+      <p class="ayuda solo-celular" data-en="Swipe to change level and tap a course to see its prerequisites. The blue dot marks levels with available courses.">Deslizá para cambiar de nivel y tocá una materia para ver sus correlativas. El punto
         azul marca niveles con materias disponibles.</p>
 
       <noscript>
-        <p class="ayuda">Para ver el mapa de materias hay que habilitar JavaScript.</p>
+        <p class="ayuda" data-en="Enable JavaScript to see the course map.">Para ver el mapa de materias hay que habilitar JavaScript.</p>
       </noscript>
 
-      <nav class="niveles-tabs" id="niveles-tabs" aria-label="Niveles"></nav>
+      <nav class="niveles-tabs" id="niveles-tabs" aria-label="Niveles" data-en-aria-label="Levels"></nav>
 
       <div class="mapa-scroll" id="mapa-scroll">
         <div class="mapa" id="mapa">
@@ -98,16 +102,16 @@
         <h3 id="panel-titulo"></h3>
         <p id="panel-estado" class="panel-estado"></p>
       </div>
-      <button type="button" class="panel-cerrar" id="panel-cerrar" aria-label="Cerrar detalle">✕</button>
+      <button type="button" class="panel-cerrar" id="panel-cerrar" aria-label="Cerrar detalle" data-en-aria-label="Close details">✕</button>
     </div>
 
     <div class="panel-columnas">
       <div>
-        <h4 class="titulo-necesita">Para cursarla necesitás</h4>
+        <h4 class="titulo-necesita" data-en="Required to take it">Para cursarla necesitás</h4>
         <ul id="panel-necesita"></ul>
       </div>
       <div>
-        <h4 class="titulo-desbloquea">Es correlativa de</h4>
+        <h4 class="titulo-desbloquea" data-en="Prerequisite for">Es correlativa de</h4>
         <ul id="panel-desbloquea"></ul>
       </div>
     </div>
@@ -116,10 +120,11 @@
   </aside>
 
   <footer class="footer">
-    <p>&copy; 2026 Nicolás Racca. Todos los derechos reservados.</p>
-    <p>Hecho con HTML, CSS y JavaScript</p>
+    <p data-en="© 2026 Nicolás Racca. All rights reserved.">&copy; 2026 Nicolás Racca. Todos los derechos reservados.</p>
+    <p data-en="Built with HTML, CSS and JavaScript">Hecho con HTML, CSS y JavaScript</p>
   </footer>
 
+  <script src="js/idioma.js"></script>
   <script src="js/search.js"></script>
   <script src="js/materias.js"></script>
   <script src="js/estado.js"></script>

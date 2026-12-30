@@ -101,14 +101,23 @@ body {
   color: var(--accent-light);
 }
 
-/* ===== NAVBAR ACTIONS (theme toggle + hamburger) ===== */
-.navbar-actions {
+/* ===== CAJAS DEL HEADER: nombre | menú | botones ===== */
+/* El menú ocupa el espacio del medio, así su largo (español o inglés) no mueve los botones */
+.navbar-menu {
+  flex: 1;
   display: flex;
-  align-items: center;
-  gap: 1rem;
+  justify-content: flex-end;
 }
 
-.theme-toggle {
+.navbar-actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.theme-toggle,
+.lang-toggle {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -123,7 +132,15 @@ body {
   transition: var(--transition);
 }
 
-.theme-toggle:hover {
+.lang-toggle {
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--primary-pastel);
+}
+
+.theme-toggle:hover,
+.lang-toggle:hover {
   border-color: var(--accent-light);
   background: rgba(255, 224, 130, 0.15);
   transform: scale(1.08);
@@ -825,19 +842,22 @@ main {
 }
 
 /* MEDIA QUERIES */
-@media (max-width: 1024px) {
+/* Cuando nombre, menú y botones ya no entran en un renglón, el menú baja */
+@media (max-width: 1100px) {
   .navbar {
     flex-wrap: wrap;
     gap: 1rem;
     padding: 0 1rem;
   }
 
-  .navbar-links {
+  .navbar-menu {
     order: 2;
-    width: 100%;
+    flex-basis: 100%;
     justify-content: center;
   }
+}
 
+@media (max-width: 1024px) {
   .timeline-item:nth-child(odd),
   .timeline-item:nth-child(even) {
     padding-right: 0;
@@ -882,6 +902,11 @@ main {
     position: static;
   }
 
+  /* En el celular el menú se despliega sobre la página: su caja no hace falta */
+  .navbar-menu {
+    display: contents;
+  }
+
   .hamburger {
     display: flex;
     position: absolute;
@@ -890,11 +915,21 @@ main {
     transform: translateY(-50%);
   }
 
-  .theme-toggle {
+  .theme-toggle,
+  .lang-toggle {
     position: absolute;
     right: 1rem;
     top: 50%;
     transform: translateY(-50%);
+  }
+
+  /* El de idioma va a la izquierda del de tema */
+  .lang-toggle {
+    right: calc(1rem + 44px);
+  }
+
+  .lang-toggle:hover {
+    transform: translateY(-50%) scale(1.08);
   }
 
   .navbar-brand {
@@ -1024,10 +1059,16 @@ main {
     display: flex;
   }
 
-  .theme-toggle {
+  .theme-toggle,
+  .lang-toggle {
     width: 32px;
     height: 32px;
     font-size: 0.95rem;
+  }
+
+  .lang-toggle {
+    font-size: 0.75rem;
+    right: calc(1rem + 38px);
   }
 
   .navbar-links {

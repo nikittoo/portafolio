@@ -19,11 +19,11 @@ function applyTheme(theme) {
   if (theme === 'light') {
     document.documentElement.setAttribute('data-theme', 'light');
     themeToggle.textContent = '☀️';
-    themeToggle.setAttribute('aria-label', 'Cambiar a modo oscuro');
+    themeToggle.setAttribute('aria-label', t('Cambiar a modo oscuro', 'Switch to dark mode'));
   } else {
     document.documentElement.removeAttribute('data-theme');
     themeToggle.textContent = '🌙';
-    themeToggle.setAttribute('aria-label', 'Cambiar a modo claro');
+    themeToggle.setAttribute('aria-label', t('Cambiar a modo claro', 'Switch to light mode'));
   }
 }
 
@@ -73,7 +73,7 @@ document.querySelectorAll('.ver-mas').forEach(boton => {
       item.classList.toggle('oculta', i >= visibles * 2);
     });
     boton.setAttribute('aria-expanded', String(!plegada));
-    boton.textContent = plegada ? 'Ver más ▾' : 'Ver menos ▴';
+    boton.textContent = plegada ? t('Ver más ▾', 'Show more ▾') : t('Ver menos ▴', 'Show less ▴');
   }
 
   function abrir() {
@@ -84,6 +84,7 @@ document.querySelectorAll('.ver-mas').forEach(boton => {
   actualizar();
   boton.hidden = false;
   window.addEventListener('resize', actualizar);
+  document.addEventListener('cambio-idioma', actualizar);
 
   boton.addEventListener('click', () => {
     plegada = !plegada;
@@ -108,6 +109,12 @@ function updateHeaderHeight() {
 }
 updateHeaderHeight();
 window.addEventListener('resize', updateHeaderHeight);
+
+// Al cambiar de idioma, el menú puede ocupar otro alto
+document.addEventListener('cambio-idioma', () => {
+  applyTheme(document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
+  updateHeaderHeight();
+});
 
 window.addEventListener('scroll', () => {
   let currentScroll = window.pageYOffset || document.documentElement.scrollTop;

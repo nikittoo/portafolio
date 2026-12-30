@@ -14,7 +14,7 @@
     })();
   </script>
 
-  <title>Full Stack Developer · Estudiante Ing. Informática</title>
+  <title data-en="Full Stack Developer · Computer Engineering Student">Full Stack Developer · Estudiante Ing. Informática</title>
   <meta name="description"
     content="Soy Nicolás Racca: Full Stack Developer y estudiante de Ingeniería Informática. Proyectos en HTML, CSS, JavaScript, Python, SQL y más.">
 
@@ -51,76 +51,80 @@
         <h1><a href="#inicio">✦ Nicolás Racca</a></h1>
       </div>
 
-      <div class="navbar-actions">
-        <button class="theme-toggle" id="theme-toggle" aria-label="Cambiar a modo claro" type="button">🌙</button>
+      <button class="hamburger" id="hamburger-menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
 
-        <button class="hamburger" id="hamburger-menu">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
+      <div class="navbar-menu">
+        <ul class="navbar-links" id="navbar-menu">
+          <li><a href="#inicio" data-en="Home">Inicio</a></li>
+          <li><a href="#sobre-mi" data-en="About Me">Sobre Mí</a></li>
+          <li><a href="#experiencia" data-en="Experience">Experiencia</a></li>
+          <li><a href="#proyectos" data-en="Projects">Proyectos</a></li>
+          <li><a href="#certificaciones" data-en="Certifications">Certificaciones</a></li>
+          <li><a href="#contacto" data-en="Contact">Contacto</a></li>
+        </ul>
       </div>
 
-      <ul class="navbar-links" id="navbar-menu">
-        <li><a href="#inicio">Inicio</a></li>
-        <li><a href="#sobre-mi">Sobre Mí</a></li>
-        <li><a href="#experiencia">Experiencia</a></li>
-        <li><a href="#proyectos">Proyectos</a></li>
-        <li><a href="#certificaciones">Certificaciones</a></li>
-        <li><a href="#contacto">Contacto</a></li>
-      </ul>
+      <div class="navbar-actions">
+        <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Switch to English">EN</button>
+
+        <button class="theme-toggle" id="theme-toggle" aria-label="Cambiar a modo claro" type="button">🌙</button>
+      </div>
     </nav>
   </header>
 
   <main>
     <section id="inicio" class="hero">
       <div class="hero-content">
-        <img src="ph/FotoPerfil1.jpg" alt="Foto de perfil de Nicolás Racca" class="hero-avatar">
-        <h2>Full Stack Developer · Estudiante Ing. Informática</h2>
-        <p>Apasionado por la programación, el desarrollo web, la innovación tecnológica y los datos. Estudiante de
+        <img src="ph/FotoPerfil1.jpg" alt="Foto de perfil de Nicolás Racca" data-en-alt="Profile photo of Nicolás Racca" class="hero-avatar">
+        <h2 data-en="Full Stack Developer · Computer Engineering Student">Full Stack Developer · Estudiante Ing. Informática</h2>
+        <p data-en="Passionate about programming, web development, technology innovation and data. Computer Engineering student.">Apasionado por la programación, el desarrollo web, la innovación tecnológica y los datos. Estudiante de
           Ingeniería Informática.</p>
 
         <div class="hero-buttons">
-          <a href="cv/CV_NicolasRacca.pdf" download class="btn btn-primary">📄 Descargar CV</a>
-          <a href="#proyectos" class="btn btn-secondary">Ver proyectos</a>
-          <a href="estado.html" class="btn btn-secondary">🎓 Estado Ing. Informática</a>
+          <a href="cv/CV_NicolasRacca.pdf" download class="btn btn-primary" data-en="📄 Download CV (Spanish)">📄 Descargar CV</a>
+          <a href="#proyectos" class="btn btn-secondary" data-en="View projects">Ver proyectos</a>
+          <a href="estado.html" class="btn btn-secondary" data-en="🎓 Degree progress">🎓 Estado Ing. Informática</a>
         </div>
       </div>
     </section>
 
     <!-- SECCIÓN SOBRE MÍ -->
     <section id="sobre-mi" class="section">
-      <h2 class="section-title">Sobre Mí</h2>
+      <h2 class="section-title" data-en="About Me">Sobre Mí</h2>
 
       <div class="cards-grid" id="sobre-mi-tarjetas">
         <div class="card">
-          <h3>📖 Descripción</h3>
-          <p>Soy una persona dedicada al crecimiento profesional y personal. Tengo formación en ingeniería electrónica y
+          <h3 data-en="📖 Profile">📖 Descripción</h3>
+          <p data-en="I am committed to professional and personal growth. I have a background in electronic engineering and I am currently studying computer engineering, which lets me combine technical knowledge with new digital tools.">Soy una persona dedicada al crecimiento profesional y personal. Tengo formación en ingeniería electrónica y
             actualmente estudio ingeniería informática, lo que me permite combinar conocimientos técnicos con nuevas
             herramientas digitales.</p>
-          <p>Me gusta el desarrollo web, la programación, los datos y los trabajos en equipo. Uso herramientas como
+          <p data-en="I enjoy web development, programming, data and teamwork. I use tools such as Visual Studio Code, GitHub and Git to organize and improve my work.">Me gusta el desarrollo web, la programación, los datos y los trabajos en equipo. Uso herramientas como
             Visual Studio Code, GitHub y Git para organizar y mejorar mi trabajo.</p>
         </div>
 
         <div class="card">
-          <h3>💪 Virtudes</h3>
-          <p>Destaco por mi perseverancia y responsabilidad al enfrentar nuevos desafíos, así como por una curiosidad
+          <h3 data-en="💪 Strengths">💪 Virtudes</h3>
+          <p data-en="I stand out for my perseverance and responsibility when facing new challenges, and for a constant curiosity that drives me to learn.">Destaco por mi perseverancia y responsabilidad al enfrentar nuevos desafíos, así como por una curiosidad
             constante que me impulsa a aprender.</p>
-          <p>Me adapto con facilidad a entornos de trabajo dinámicos, lo que me permite aportar valor en cada proyecto.
+          <p data-en="I adapt easily to dynamic work environments, which allows me to add value to every project. My proactive and collaborative attitude makes me a valuable member of any team.">Me adapto con facilidad a entornos de trabajo dinámicos, lo que me permite aportar valor en cada proyecto.
             Mi actitud proactiva y colaborativa me convierte en un miembro valioso para cualquier equipo.</p>
         </div>
 
         <div class="card">
-          <h3>🎮 Pasatiempo</h3>
-          <p>Fuera del ámbito laboral, me mantengo activo en el mundo de la tecnología explorando nuevas herramientas de
+          <h3 data-en="🎮 Hobbies">🎮 Pasatiempo</h3>
+          <p data-en="Outside work, I stay active in the tech world, exploring new development tools and teaching myself programming languages.">Fuera del ámbito laboral, me mantengo activo en el mundo de la tecnología explorando nuevas herramientas de
             desarrollo y aprendiendo lenguajes de programación de forma autodidacta.</p>
         </div>
 
         <div class="card">
-          <h3>🎯 Forma de Ser</h3>
-          <p>Me esfuerzo por aprender continuamente, mantenerme en constante movimiento y evaluar mis propios resultados
+          <h3 data-en="🎯 Personality">🎯 Forma de Ser</h3>
+          <p data-en="I strive to keep learning, stay in motion and assess my own results with a self-critical eye.">Me esfuerzo por aprender continuamente, mantenerme en constante movimiento y evaluar mis propios resultados
             de forma autocrítica.</p>
-          <p>Valoro el trabajo en equipo y disfruto de las responsabilidades individuales. Mi meta es clara: crecer
+          <p data-en="I value teamwork and enjoy individual responsibilities. My goal is clear: to grow professionally without losing my passion for what I do.">Valoro el trabajo en equipo y disfruto de las responsabilidades individuales. Mi meta es clara: crecer
             profesionalmente sin perder la pasión por lo que hago.</p>
         </div>
       </div>
@@ -131,24 +135,24 @@
 
     <!-- SECCIÓN EXPERIENCIA -->
     <section id="experiencia" class="section">
-      <h2 class="section-title">Mi Experiencia</h2>
+      <h2 class="section-title" data-en="My Experience">Mi Experiencia</h2>
 
       <div class="timeline" id="timeline">
         <div class="timeline-item">
           <div class="timeline-marker"></div>
           <div class="timeline-content">
-            <h3>Ingeniería Informática</h3>
-            <p class="timeline-date">Febrero 2025 - Actualidad</p>
-            <p>Carrera de Ingeniería Informática con énfasis en desarrollo web y bases de datos.</p>
+            <h3 data-en="Computer Engineering">Ingeniería Informática</h3>
+            <p class="timeline-date" data-en="February 2025 - Present">Febrero 2025 - Actualidad</p>
+            <p data-en="Computer Engineering degree with a focus on web development and databases.">Carrera de Ingeniería Informática con énfasis en desarrollo web y bases de datos.</p>
           </div>
         </div>
 
         <div class="timeline-item">
           <div class="timeline-marker"></div>
           <div class="timeline-content">
-            <h3>Asistente Administrativo</h3>
-            <p class="timeline-date">Noviembre 2024 - Actualidad</p>
-            <p>Colaboro como asistente administrativo con un contador en la gestión de diversas tareas de oficina,
+            <h3 data-en="Administrative Assistant">Asistente Administrativo</h3>
+            <p class="timeline-date" data-en="November 2024 - Present">Noviembre 2024 - Actualidad</p>
+            <p data-en="I work as an administrative assistant to an accountant, handling a range of office tasks and building organizational skills and efficiency.">Colaboro como asistente administrativo con un contador en la gestión de diversas tareas de oficina,
               desarrollando habilidades de organización y eficiencia.</p>
           </div>
         </div>
@@ -156,9 +160,9 @@
         <div class="timeline-item">
           <div class="timeline-marker"></div>
           <div class="timeline-content">
-            <h3>Curso Intensivo de Data Analytics &amp; Data Science</h3>
-            <p class="timeline-date">Mayo 2026 - Actualidad</p>
-            <p>Formación intensiva en análisis de datos, visualización y machine learning. Ya completé los módulos de
+            <h3 data-en="Data Analytics &amp; Data Science Intensive Course">Curso Intensivo de Data Analytics &amp; Data Science</h3>
+            <p class="timeline-date" data-en="May 2026 - Present">Mayo 2026 - Actualidad</p>
+            <p data-en="Intensive training in data analysis, visualization and machine learning. I have completed the Data Analytics and Data Science I modules.">Formación intensiva en análisis de datos, visualización y machine learning. Ya completé los módulos de
               Data Analytics y Data Science I.</p>
           </div>
         </div>
@@ -166,18 +170,18 @@
         <div class="timeline-item">
           <div class="timeline-marker"></div>
           <div class="timeline-content">
-            <h3>Curso Intensivo de Desarrollo Web</h3>
-            <p class="timeline-date">Julio 2025 - Marzo 2026</p>
-            <p>Curso intensivo de HTML, CSS y JavaScript. Como proyecto, construí desde cero este mismo portafolio.</p>
+            <h3 data-en="Web Development Intensive Course">Curso Intensivo de Desarrollo Web</h3>
+            <p class="timeline-date" data-en="July 2025 - March 2026">Julio 2025 - Marzo 2026</p>
+            <p data-en="Intensive HTML, CSS and JavaScript course. As my project, I built this portfolio from scratch.">Curso intensivo de HTML, CSS y JavaScript. Como proyecto, construí desde cero este mismo portafolio.</p>
           </div>
         </div>
 
         <div class="timeline-item">
           <div class="timeline-marker"></div>
           <div class="timeline-content">
-            <h3>Ingeniería Electrónica - UTN Córdoba</h3>
-            <p class="timeline-date">Febrero 2022 - Noviembre 2024</p>
-            <p>Estudié Ingeniería Electrónica, donde adquirí sólidos conocimientos en programación, circuitos y sistemas
+            <h3 data-en="Electronic Engineering - UTN Córdoba">Ingeniería Electrónica - UTN Córdoba</h3>
+            <p class="timeline-date" data-en="February 2022 - November 2024">Febrero 2022 - Noviembre 2024</p>
+            <p data-en="I studied Electronic Engineering, where I gained a solid grounding in programming, circuits and digital systems.">Estudié Ingeniería Electrónica, donde adquirí sólidos conocimientos en programación, circuitos y sistemas
               digitales.</p>
           </div>
         </div>
@@ -188,13 +192,13 @@
 
     <!-- SECCIÓN PROYECTOS -->
     <section id="proyectos" class="section">
-      <h2 class="section-title">Mis Proyectos</h2>
+      <h2 class="section-title" data-en="My Projects">Mis Proyectos</h2>
 
       <div class="projects-grid" id="proyectos-tarjetas">
         <div class="project-card">
           <div class="project-tag">Machine Learning</div>
-          <h3>Predicción de Churn de Clientes</h3>
-          <p>Pipeline end-to-end de Machine Learning sobre 7.043 clientes de telefonía: análisis exploratorio, feature
+          <h3 data-en="Customer Churn Prediction">Predicción de Churn de Clientes</h3>
+          <p data-en="End-to-end Machine Learning pipeline on 7,043 telecom customers: exploratory analysis, feature engineering and a Random Forest tuned with GridSearchCV that reaches a 0.842 ROC-AUC to predict which customers will leave.">Pipeline end-to-end de Machine Learning sobre 7.043 clientes de telefonía: análisis exploratorio, feature
             engineering y un Random Forest optimizado con GridSearchCV que alcanza un ROC-AUC de 0,842 para
             anticipar qué clientes van a darse de baja.</p>
           <div class="project-tech">
@@ -202,13 +206,13 @@
             <span class="tech-badge">scikit-learn</span>
             <span class="tech-badge">Random Forest</span>
           </div>
-          <p><a href="proyectos/Churn_Prediction_ML.pdf" download>Descargar informe (PDF)</a></p>
+          <p><a href="proyectos/Churn_Prediction_ML.pdf" download data-en="Download report (PDF, Spanish)">Descargar informe (PDF)</a></p>
         </div>
 
         <div class="project-card">
           <div class="project-tag">Python + ETL</div>
-          <h3>Pipeline de ingesta y limpieza de datos</h3>
-          <p>Pipeline ETL modular que lee el dataset Telco Customer Churn, lo limpia (duplicados, tipos y nulos) y lo
+          <h3 data-en="Data ingestion and cleaning pipeline">Pipeline de ingesta y limpieza de datos</h3>
+          <p data-en="Modular ETL pipeline that reads the Telco Customer Churn dataset, cleans it (duplicates, types and nulls) and exports it to Parquet, ready for Machine Learning. I optimized data types and cut memory usage by 80%.">Pipeline ETL modular que lee el dataset Telco Customer Churn, lo limpia (duplicados, tipos y nulos) y lo
             exporta a Parquet listo para Machine Learning. Optimicé los tipos de datos y reduje un 80% el uso de
             memoria.</p>
           <div class="project-tech">
@@ -217,13 +221,13 @@
             <span class="tech-badge">Parquet</span>
           </div>
           <p><a href="https://github.com/nikittoo/pipeline-ingesta-limpieza" target="_blank"
-              rel="noopener noreferrer">Repositorio GitHub</a></p>
+              rel="noopener noreferrer" data-en="GitHub repository">Repositorio GitHub</a></p>
         </div>
 
         <div class="project-card">
           <div class="project-tag">Python + DuckDB</div>
-          <h3>Análisis de temperaturas del SMN</h3>
-          <p>Analicé un año de temperaturas del Servicio Meteorológico Nacional con SQL, consultando el archivo
+          <h3 data-en="Weather service temperature analysis">Análisis de temperaturas del SMN</h3>
+          <p data-en="I analyzed one year of temperatures from Argentina's National Weather Service with SQL, querying the file directly with DuckDB: data cleaning, monthly averages, extremes by station and window functions.">Analicé un año de temperaturas del Servicio Meteorológico Nacional con SQL, consultando el archivo
             directamente con DuckDB: limpieza de datos, promedios mensuales, extremos por estación y funciones de
             ventana.</p>
           <div class="project-tech">
@@ -232,13 +236,13 @@
             <span class="tech-badge">SQL</span>
           </div>
           <p><a href="https://github.com/nikittoo/analisis-clima-duckdb" target="_blank"
-              rel="noopener noreferrer">Repositorio GitHub</a></p>
+              rel="noopener noreferrer" data-en="GitHub repository">Repositorio GitHub</a></p>
         </div>
 
         <div class="project-card">
           <div class="project-tag">Python + SQL Server</div>
           <h3>Task Manager</h3>
-          <p>Sistema de gestión de tareas con CRUD y base de datos relacional. Diseñado para organizar tareas y
+          <p data-en="Task management system with CRUD and a relational database. Designed to organize tasks and store information in a structured way.">Sistema de gestión de tareas con CRUD y base de datos relacional. Diseñado para organizar tareas y
             persistir información de forma estructurada.</p>
           <div class="project-tech">
             <span class="tech-badge">Python</span>
@@ -249,21 +253,21 @@
 
         <div class="project-card">
           <div class="project-tag">React.JS</div>
-          <h3>Mercado de stickers</h3>
-          <p>Apliqué gestión de estado con hooks de React y un flujo de compra responsive, priorizando una
+          <h3 data-en="Sticker store">Mercado de stickers</h3>
+          <p data-en="I applied state management with React hooks and built a responsive checkout flow, prioritizing a smooth user experience from start to finish.">Apliqué gestión de estado con hooks de React y un flujo de compra responsive, priorizando una
             experiencia de usuario fluida de principio a fin.</p>
           <div class="project-tech">
             <span class="tech-badge">React.JS</span>
             <span class="tech-badge">JavaScript</span>
           </div>
-          <p><a href="https://github.com/nikittoo/curso-react.git" target="_blank" rel="noopener noreferrer">Repositorio
+          <p><a href="https://github.com/nikittoo/curso-react.git" target="_blank" rel="noopener noreferrer" data-en="GitHub repository">Repositorio
               GitHub</a></p>
         </div>
 
         <div class="project-card">
-          <div class="project-tag">Javascript y Frontend</div>
-          <h3>Sistema de quiosco con inventario interactivo</h3>
-          <p>Resolví el seguimiento de stock en tiempo real con JavaScript puro, con una arquitectura modular
+          <div class="project-tag" data-en="JavaScript &amp; Frontend">Javascript y Frontend</div>
+          <h3 data-en="Kiosk system with interactive inventory">Sistema de quiosco con inventario interactivo</h3>
+          <p data-en="I solved real-time stock tracking with vanilla JavaScript, using a modular architecture designed to grow into new sections without rewriting code.">Resolví el seguimiento de stock en tiempo real con JavaScript puro, con una arquitectura modular
             pensada para escalar a nuevas secciones sin reescribir código.</p>
           <div class="project-tech">
             <span class="tech-badge">JavaScript</span>
@@ -271,13 +275,13 @@
             <span class="tech-badge">Responsive Design</span>
           </div>
           <p><a href="https://github.com/nikittoo/curso-javascript.git" target="_blank"
-              rel="noopener noreferrer">Repositorio GitHub</a></p>
+              rel="noopener noreferrer" data-en="GitHub repository">Repositorio GitHub</a></p>
         </div>
 
         <div class="project-card">
           <div class="project-tag">Power BI + Python</div>
-          <h3>Dashboard de Ventas</h3>
-          <p>Análisis exploratorio y dashboard con KPIs y visualizaciones para seguimiento comercial y toma de
+          <h3 data-en="Sales Dashboard">Dashboard de Ventas</h3>
+          <p data-en="Exploratory analysis and dashboard with KPIs and visualizations for sales tracking and data-driven decisions.">Análisis exploratorio y dashboard con KPIs y visualizaciones para seguimiento comercial y toma de
             decisiones basada en datos.</p>
           <div class="project-tech">
             <span class="tech-badge">Power BI</span>
@@ -288,19 +292,19 @@
 
         <div class="project-card">
           <a href="ph/proyecto-olist.jpg" target="_blank" rel="noopener" class="project-shot">
-            <img src="ph/proyecto-olist.jpg" alt="Captura del dashboard de ventas de Olist en Power BI" width="1313"
+            <img src="ph/proyecto-olist.jpg" alt="Captura del dashboard de ventas de Olist en Power BI" data-en-alt="Screenshot of the Olist sales dashboard in Power BI" width="1313"
               height="744" loading="lazy">
           </a>
           <div class="project-tag">Power BI</div>
-          <h3>Dashboard E-Commerce Olist</h3>
-          <p>Dashboard estratégico sobre las ventas de Olist (Brasil, 2016-2018) con medidas DAX para KPIs de ventas,
+          <h3 data-en="Olist E-Commerce Dashboard">Dashboard E-Commerce Olist</h3>
+          <p data-en="Strategic dashboard on Olist sales (Brazil, 2016-2018) with DAX measures for sales, average order value and cancellation KPIs, plus analysis by category, region and order status.">Dashboard estratégico sobre las ventas de Olist (Brasil, 2016-2018) con medidas DAX para KPIs de ventas,
             ticket promedio y cancelaciones, y análisis por categoría, región y estado de pedidos.</p>
           <div class="project-tech">
             <span class="tech-badge">Power BI</span>
             <span class="tech-badge">DAX</span>
             <span class="tech-badge">KPIs</span>
           </div>
-          <p><a href="proyectos/Dashboard_Olist_PowerBI.pdf" download>Descargar informe (PDF)</a></p>
+          <p><a href="proyectos/Dashboard_Olist_PowerBI.pdf" download data-en="Download report (PDF, Spanish)">Descargar informe (PDF)</a></p>
         </div>
       </div>
 
@@ -310,7 +314,7 @@
 
     <!-- SECCIÓN CONOCIMIENTOS -->
     <section id="conocimientos" class="section">
-      <h2 class="section-title">Mis Conocimientos</h2>
+      <h2 class="section-title" data-en="My Skills">Mis Conocimientos</h2>
 
       <div class="skills-container">
         <div class="skill-item">
@@ -383,7 +387,7 @@
             <span class="skill-tag">SQL Server</span>
             <span class="skill-tag">DuckDB</span>
             <span class="skill-tag">CRUD</span>
-            <span class="skill-tag">Modelado</span>
+            <span class="skill-tag" data-en="Data modeling">Modelado</span>
           </div>
         </div>
 
@@ -403,7 +407,7 @@
         <div class="skill-item">
           <div class="skill-header">
             <span class="skill-icon">🤖</span>
-            <h4>Machine Learning y Datos</h4>
+            <h4 data-en="Machine Learning &amp; Data">Machine Learning y Datos</h4>
           </div>
           <div class="skill-tags">
             <span class="skill-tag">scikit-learn</span>
@@ -421,7 +425,7 @@
           <div class="skill-tags">
             <span class="skill-tag">Git</span>
             <span class="skill-tag">GitHub</span>
-            <span class="skill-tag">Control de versiones</span>
+            <span class="skill-tag" data-en="Version control">Control de versiones</span>
           </div>
         </div>
       </div>
@@ -429,59 +433,59 @@
 
     <!-- SECCIÓN CERTIFICACIONES -->
     <section id="certificaciones" class="section">
-      <h2 class="section-title">Mis Certificaciones</h2>
+      <h2 class="section-title" data-en="My Certifications">Mis Certificaciones</h2>
 
       <div class="certifications-grid">
         <div class="certification-card">
           <div class="cert-image-container">
-            <img src="ph/DesarrolloWeb.jpg" alt="Certificado Desarrollo Web" class="cert-image">
+            <img src="ph/DesarrolloWeb.jpg" alt="Certificado Desarrollo Web" data-en-alt="Web Development certificate" class="cert-image">
           </div>
-          <h3>Desarrollo Web</h3>
-          <p>Certificación en desarrollo web completo con HTML, CSS y JavaScript. Fundamentos para crear sitios web
+          <h3 data-en="Web Development">Desarrollo Web</h3>
+          <p data-en="Certification in web development with HTML, CSS and JavaScript. Foundations for building modern, responsive websites.">Certificación en desarrollo web completo con HTML, CSS y JavaScript. Fundamentos para crear sitios web
             modernos y responsivos.</p>
         </div>
 
         <div class="certification-card">
           <div class="cert-image-container">
-            <img src="ph/Javascript.jpg" alt="Certificado JavaScript" class="cert-image">
+            <img src="ph/Javascript.jpg" alt="Certificado JavaScript" data-en-alt="JavaScript certificate" class="cert-image">
           </div>
           <h3>JavaScript</h3>
-          <p>Dominio avanzado de JavaScript. Programación orientada a objetos, manejo de eventos, DOM y prácticas
+          <p data-en="Advanced JavaScript. Object-oriented programming, event handling, the DOM and modern development practices.">Dominio avanzado de JavaScript. Programación orientada a objetos, manejo de eventos, DOM y prácticas
             modernas de desarrollo.</p>
         </div>
 
         <div class="certification-card">
           <div class="cert-image-container">
-            <img src="ph/ReactJs.jpg" alt="Certificado React JS" class="cert-image">
+            <img src="ph/ReactJs.jpg" alt="Certificado React JS" data-en-alt="React JS certificate" class="cert-image">
           </div>
           <h3>React JS</h3>
-          <p>Desarrollo de aplicaciones con React. Componentes, hooks, estado global y mejores prácticas en la creación
+          <p data-en="Application development with React. Components, hooks, global state and best practices for building dynamic interfaces.">Desarrollo de aplicaciones con React. Componentes, hooks, estado global y mejores prácticas en la creación
             de interfaces dinámicas.</p>
         </div>
 
         <div class="certification-card">
           <div class="cert-image-container">
-            <img src="ph/DataAnalytics.jpg" alt="Certificado Data Analytics" class="cert-image">
+            <img src="ph/DataAnalytics.jpg" alt="Certificado Data Analytics" data-en-alt="Data Analytics certificate" class="cert-image">
           </div>
           <h3>Data Analytics</h3>
-          <p>Formación en análisis de datos: exploración, limpieza y visualización de información para la toma de
+          <p data-en="Data analysis training: exploring, cleaning and visualizing information to support decision making.">Formación en análisis de datos: exploración, limpieza y visualización de información para la toma de
             decisiones.</p>
         </div>
 
         <div class="certification-card">
           <div class="cert-image-container">
-            <img src="ph/DataScience1.jpg" alt="Certificado Data Science I: Fundamentos para la Ciencia de Datos" class="cert-image">
+            <img src="ph/DataScience1.jpg" alt="Certificado Data Science I: Fundamentos para la Ciencia de Datos" data-en-alt="Data Science I: Fundamentals certificate" class="cert-image">
           </div>
-          <h3>Data Science I: Fundamentos</h3>
-          <p>Fundamentos de ciencia de datos, incluyendo estadística aplicada y primeros pasos en machine learning.</p>
+          <h3 data-en="Data Science I: Fundamentals">Data Science I: Fundamentos</h3>
+          <p data-en="Fundamentals of data science, including applied statistics and first steps in machine learning.">Fundamentos de ciencia de datos, incluyendo estadística aplicada y primeros pasos en machine learning.</p>
         </div>
 
         <div class="certification-card">
           <div class="cert-image-container">
-            <img src="ph/Ingles.jpg" alt="Certificado English for Beginners - Queen's School of English" class="cert-image">
+            <img src="ph/Ingles.jpg" alt="Certificado English for Beginners - Queen's School of English" data-en-alt="English for Beginners certificate - Queen's School of English" class="cert-image">
           </div>
           <h3>English for Beginners</h3>
-          <p>Curso de inglés en Queen's School of English, enfocado en las bases del idioma para comunicación
+          <p data-en="English course at Queen's School of English, focused on the foundations of the language for technical and professional communication.">Curso de inglés en Queen's School of English, enfocado en las bases del idioma para comunicación
             técnica y profesional.</p>
         </div>
       </div>
@@ -489,10 +493,10 @@
 
     <!-- SECCIÓN CONTACTO -->
     <section id="contacto" class="section">
-      <h2 class="section-title">Conectar Conmigo</h2>
+      <h2 class="section-title" data-en="Get in Touch">Conectar Conmigo</h2>
 
       <div class="contact-container">
-        <p>Me gustaría conectar contigo. Puedes encontrarme en:</p>
+        <p data-en="I would love to connect. You can find me on:">Me gustaría conectar contigo. Puedes encontrarme en:</p>
 
         <div class="contact-links">
           <a href="https://ar.linkedin.com/in/nicolas-racca-45ba022a3" target="_blank" rel="noopener noreferrer" class="contact-btn">
@@ -511,10 +515,11 @@
 
   <!-- FOOTER -->
   <footer class="footer">
-    <p>&copy; 2026 Nicolás Racca. Todos los derechos reservados.</p>
-    <p>Hecho con HTML, CSS y JavaScript</p>
+    <p data-en="© 2026 Nicolás Racca. All rights reserved.">&copy; 2026 Nicolás Racca. Todos los derechos reservados.</p>
+    <p data-en="Built with HTML, CSS and JavaScript">Hecho con HTML, CSS y JavaScript</p>
   </footer>
 
+  <script src="js/idioma.js"></script>
   <script src="js/search.js"></script>
 </body>
 

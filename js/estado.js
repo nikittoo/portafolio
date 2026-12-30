@@ -1,10 +1,10 @@
 // Mapa de correlativas. Los datos están en materias.js
 (function () {
   const ESTADOS = {
-    aprobada: { icono: '✅', texto: 'Aprobada' },
-    regular: { icono: '📝', texto: 'Regular' },
-    disponible: { icono: '🔓', texto: 'Disponible' },
-    bloqueada: { icono: '🔒', texto: 'Bloqueada' }
+    aprobada: { icono: '✅', es: 'Aprobada', en: 'Passed' },
+    regular: { icono: '📝', es: 'Regular', en: 'Final pending' },
+    disponible: { icono: '🔓', es: 'Disponible', en: 'Available' },
+    bloqueada: { icono: '🔒', es: 'Bloqueada', en: 'Locked' }
   };
 
   const porId = new Map(MATERIAS.map(m => [m.id, {
@@ -14,6 +14,8 @@
     desbloquea: []
   }]));
 
+  const nombre = m => t(m.nombre, m.en);
+  const textoEstado = estado => t(ESTADOS[estado].es, ESTADOS[estado].en);
   const estaAprobada = id => APROBADAS.includes(id);
   const estaCursada = id => APROBADAS.includes(id) || REGULARES.includes(id);
 
@@ -57,19 +59,25 @@
   document.getElementById('progreso-porcentaje').textContent = `${porcentaje(aprobadas + regulares)}%`;
   document.getElementById('barra-aprobadas').style.width = `${(aprobadas / total) * 100}%`;
   document.getElementById('barra-regulares').style.width = `${(regulares / total) * 100}%`;
-  document.getElementById('progreso-detalle').textContent =
-    `${aprobadas + regulares} de ${total} materias cursadas · ${porcentaje(aprobadas)}% ya aprobado`;
 
   const leyenda = document.getElementById('leyenda');
-  Object.entries(ESTADOS).forEach(([clave, info]) => {
-    const item = el('li', `leyenda-item estado-${clave}`);
-    item.append(
-      el('span', 'leyenda-icono', info.icono), ' ',
-      el('span', 'leyenda-texto', info.texto), ' ',
-      el('span', 'leyenda-numero', contar(clave))
+
+  function pintarResumen() {
+    document.getElementById('progreso-detalle').textContent = t(
+      `${aprobadas + regulares} de ${total} materias cursadas · ${porcentaje(aprobadas)}% ya aprobado`,
+      `${aprobadas + regulares} of ${total} courses completed · ${porcentaje(aprobadas)}% fully passed`
     );
-    leyenda.appendChild(item);
-  });
+
+    leyenda.replaceChildren(...Object.entries(ESTADOS).map(([clave, info]) => {
+      const item = el('li', `leyenda-item estado-${clave}`);
+      item.append(
+        el('span', 'leyenda-icono', info.icono), ' ',
+        el('span', 'leyenda-texto', textoEstado(clave)), ' ',
+        el('span', 'leyenda-numero', contar(clave))
+      );
+      return item;
+    }));
+  }
 
   // ===== MAPA =====
   const mapa = document.getElementById('mapa');
@@ -83,17 +91,17 @@
     columnas[n].push(m);
   });
 
-  columnas.forEach((materias, i) => {
+  columnas.forEach(materias => {
     const columna = el('div', 'nivel');
-    columna.appendChild(el('h3', 'nivel-titulo', `Nivel ${i + 1}`));
+    columna.appendChild(el('h3', 'nivel-titulo'));
     const lista = el('div', 'nivel-materias');
 
     materias.forEach(m => {
       const tarjeta = el('button', `materia estado-${m.estado}`);
       tarjeta.type = 'button';
       tarjeta.setAttribute('aria-pressed', 'false');
-      tarjeta.appendChild(el('span', 'materia-nombre', m.nombre));
-      tarjeta.appendChild(el('span', 'materia-estado', `${ESTADOS[m.estado].icono} ${ESTADOS[m.estado].texto}`));
+      tarjeta.appendChild(el('span', 'materia-nombre'));
+      tarjeta.appendChild(el('span', 'materia-estado'));
       tarjeta.appendChild(el('span', 'materia-relacion'));
       tarjeta.addEventListener('click', () => seleccionar(seleccionada === m.id ? null : m.id));
       tarjetas.set(m.id, tarjeta);
@@ -112,13 +120,27 @@
   const tabs = columnas.map((materias, i) => {
     const tab = el('button', 'nivel-tab', i + 1);
     tab.type = 'button';
-    tab.setAttribute('aria-label', `Nivel ${i + 1}`);
     tab.classList.toggle('tiene-disponible', materias.some(m => m.estado === 'disponible'));
     tab.appendChild(el('span', 'puntos'));
     tab.addEventListener('click', () => irAlNivel(i, 'smooth'));
     document.getElementById('niveles-tabs').appendChild(tab);
     return tab;
   });
+
+  // Todo lo que cambia con el idioma dentro del mapa
+  function pintarMapa() {
+    columnas.forEach((materias, i) => {
+      const titulo = t(`Nivel ${i + 1}`, `Level ${i + 1}`);
+      nivelesDom[i].querySelector('.nivel-titulo').textContent = titulo;
+      tabs[i].setAttribute('aria-label', titulo);
+
+      materias.forEach(m => {
+        const tarjeta = tarjetas.get(m.id);
+        tarjeta.querySelector('.materia-nombre').textContent = nombre(m);
+        tarjeta.querySelector('.materia-estado').textContent = `${ESTADOS[m.estado].icono} ${textoEstado(m.estado)}`;
+      });
+    });
+  }
 
   function irAlNivel(i, behavior) {
     mapaScroll.scrollTo({ left: nivelesDom[i].offsetLeft, behavior });
@@ -143,10 +165,6 @@
     marcarNivelVisible();
   }
 
-  mapaScroll.addEventListener('scroll', () => { if (celular.matches) marcarNivelVisible(); }, { passive: true });
-  celular.addEventListener('change', prepararCelular);
-  prepararCelular();
-
   // ===== SELECCIÓN =====
   const panel = document.getElementById('panel');
   const panelTitulo = document.getElementById('panel-titulo');
@@ -158,7 +176,7 @@
 
   function itemCorrelativa(id, detalle, cumplida) {
     const item = el('li');
-    const boton = el('button', 'enlace-materia', porId.get(id).nombre);
+    const boton = el('button', 'enlace-materia', nombre(porId.get(id)));
     boton.type = 'button';
     boton.addEventListener('click', () => {
       seleccionar(id);
@@ -167,32 +185,45 @@
     if (cumplida !== undefined) item.appendChild(el('span', 'marca', cumplida ? '✔' : '✖'));
     item.appendChild(boton);
     item.appendChild(el('span', 'detalle', detalle));
-    item.appendChild(el('span', 'detalle solo-celular', `· nivel ${nivel(id) + 1}`));
+    item.appendChild(el('span', 'detalle solo-celular', `· ${t('nivel', 'level')} ${nivel(id) + 1}`));
     return item;
   }
 
   function llenarPanel(m) {
-    panelTitulo.textContent = m.nombre;
-    panelEstado.textContent = `${ESTADOS[m.estado].icono} ${ESTADOS[m.estado].texto}`;
+    panelTitulo.textContent = nombre(m);
+    panelEstado.textContent = `${ESTADOS[m.estado].icono} ${textoEstado(m.estado)}`;
     panelEstado.className = `panel-estado estado-${m.estado}`;
 
     panelNecesita.replaceChildren(...m.necesita.map(c => itemCorrelativa(
       c.id,
-      c.exigeAprobada ? 'aprobada' : 'al menos regular',
+      c.exigeAprobada ? t('aprobada', 'passed') : t('al menos regular', 'coursework completed'),
       c.exigeAprobada ? estaAprobada(c.id) : estaCursada(c.id)
     )));
-    if (!m.necesita.length) panelNecesita.appendChild(el('li', 'detalle', 'No tiene correlativas.'));
+    if (!m.necesita.length) {
+      panelNecesita.appendChild(el('li', 'detalle', t('No tiene correlativas.', 'No prerequisites.')));
+    }
 
     panelDesbloquea.replaceChildren(...m.desbloquea.map(c => itemCorrelativa(
       c.id,
-      c.exigeAprobada ? 'te la pide aprobada' : 'te alcanza con regular'
+      c.exigeAprobada
+        ? t('te la pide aprobada', 'requires it passed')
+        : t('te alcanza con regular', 'coursework is enough')
     )));
-    if (!m.desbloquea.length) panelDesbloquea.appendChild(el('li', 'detalle', 'Ninguna materia depende de esta.'));
+    if (!m.desbloquea.length) {
+      panelDesbloquea.appendChild(el('li', 'detalle',
+        t('Ninguna materia depende de esta.', 'No course depends on this one.')));
+    }
 
-    const faltanRendir = m.necesita.filter(c => !estaAprobada(c.id)).map(c => porId.get(c.id).nombre);
-    if (m.estado === 'aprobada' || !m.necesita.length) panelRendir.textContent = '';
-    else if (faltanRendir.length) panelRendir.textContent = `Para rendirla te falta aprobar: ${faltanRendir.join(', ')}.`;
-    else panelRendir.textContent = 'Ya tenés aprobado todo lo necesario para rendirla.';
+    const faltanRendir = m.necesita.filter(c => !estaAprobada(c.id)).map(c => nombre(porId.get(c.id))).join(', ');
+    if (m.estado === 'aprobada' || !m.necesita.length) {
+      panelRendir.textContent = '';
+    } else if (faltanRendir) {
+      panelRendir.textContent = t(`Para rendirla te falta aprobar: ${faltanRendir}.`,
+        `Still needed to take the final exam: ${faltanRendir}.`);
+    } else {
+      panelRendir.textContent = t('Ya tenés aprobado todo lo necesario para rendirla.',
+        'Everything needed to take the final exam is already passed.');
+    }
   }
 
   function seleccionar(id) {
@@ -208,7 +239,8 @@
       tarjeta.classList.toggle('desbloqueada', esDesbloqueada);
       tarjeta.setAttribute('aria-pressed', String(otroId === id));
       tarjeta.querySelector('.materia-relacion').textContent =
-        esNecesaria ? '← la necesita' : esDesbloqueada ? 'desbloquea →' : '';
+        esNecesaria ? t('← la necesita', '← required')
+          : esDesbloqueada ? t('desbloquea →', 'unlocks →') : '';
     });
 
     // En el celular, los puntos de cada nivel avisan dónde están las materias relacionadas
@@ -272,6 +304,18 @@
     m.necesita.forEach(c => trazar(c.id, m.id, `linea necesaria${c.exigeAprobada ? '' : ' punteada'}`));
     m.desbloquea.forEach(c => trazar(m.id, c.id, `linea desbloqueada${c.exigeAprobada ? '' : ' punteada'}`));
   }
+
+  pintarResumen();
+  pintarMapa();
+  mapaScroll.addEventListener('scroll', () => { if (celular.matches) marcarNivelVisible(); }, { passive: true });
+  celular.addEventListener('change', prepararCelular);
+  prepararCelular();
+
+  document.addEventListener('cambio-idioma', () => {
+    pintarResumen();
+    pintarMapa();
+    if (seleccionada !== null) seleccionar(seleccionada);
+  });
 
   document.getElementById('panel-cerrar').addEventListener('click', () => seleccionar(null));
   document.addEventListener('keydown', e => {
